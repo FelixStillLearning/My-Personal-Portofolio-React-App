@@ -1,37 +1,77 @@
-import React from "react";
-import { Menu, Github, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { profile } from "../data/constants";
 
-const Navbar = () => {
+const navItems = [
+  { href: "#projects", label: "Projects" },
+  { href: "#open-source", label: "Open Source" },
+  { href: "#experience", label: "Experience" },
+  { href: "#archive", label: "Archive" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="fixed left-0 right-0 z-40 top-4">
-      <div className="max-w-6xl px-4 mx-auto">
-        <div className="flex items-center justify-between px-4 py-3 border rounded-2xl border-zinc-700/40 bg-zinc-900/40 backdrop-blur-xl">
-          <div className="flex items-center gap-3">
-            <div className="h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.6)]" />
-            <span className="text-xs tracking-widest uppercase text-zinc-300">FELIX ANGGA RESKY</span>
-          </div>
+    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+      <div className="scroll-progress" aria-hidden="true" />
+      <div className="shell">
+        <nav
+          className="nav-bar"
+          aria-label="Primary"
+          onKeyDown={(event) => {
+            if (open && event.key === "Escape") {
+              setOpen(false);
+              toggleRef.current?.focus();
+            }
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setOpen(false);
+            }
+          }}
+        >
+          <a className="brand-mark" href="#top" onClick={() => setOpen(false)}>
+            <span className="brand-glyph" aria-hidden="true">
+              <span>F</span>
+              <span className="brand-dot">.</span>
+            </span>
+            <span className="brand-name">{profile.handle}</span>
+          </a>
 
-          <div className="hidden gap-6 text-sm md:flex text-zinc-300">
-            <a href="#projects" className="transition-colors hover:text-zinc-100">Projects</a>
-            <a href="#stack" className="transition-colors hover:text-zinc-100">Stack</a>
-            <a href="#contact" className="transition-colors hover:text-zinc-100">Contact</a>
-          </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="nav-toggle"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="primary-nav-links"
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            {open ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
+          </button>
 
-          <div className="flex items-center gap-2">
-            <a href="mailto:felixangga077@gmail.com" className="p-2 transition-colors rounded-lg hover:bg-white/5" aria-label="Mail">
-              <Mail className="w-5 h-5 text-zinc-200" />
+          <div id="primary-nav-links" className={open ? "nav-links is-open" : "nav-links"}>
+            {navItems.map(({ href, label }) => (
+              <a key={href} href={href} className="nav-link" onClick={() => setOpen(false)}>
+                {label}
+              </a>
+            ))}
+            <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>
+              Get in touch <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
-            <a href="https://github.com/FelixStillLearning" className="p-2 transition-colors rounded-lg hover:bg-white/5" aria-label="GitHub">
-              <Github className="w-5 h-5 text-zinc-200" />
-            </a>
-            <button className="p-2 transition-colors rounded-lg cursor-target hover:bg-white/5 md:hidden" aria-label="Menu">
-              <Menu className="w-5 h-5 text-zinc-200" />
-            </button>
           </div>
-        </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

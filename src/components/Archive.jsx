@@ -1,0 +1,118 @@
+import { useRef, useState } from "react";
+import { ArrowUpRight, Expand, Github, X } from "lucide-react";
+import { archiveProjects } from "../data/constants";
+
+export default function Archive() {
+  const dialogRef = useRef(null);
+  const [selected, setSelected] = useState(archiveProjects[0]);
+
+  function inspectProject(item) {
+    setSelected(item);
+    const panel = dialogRef.current;
+    if (panel && !panel.open) panel.showModal();
+  }
+
+  return (
+    <section id="archive" className="band band-dark band-archive" aria-labelledby="archive-heading">
+      <div className="shell">
+        <div className="archive-header" data-reveal="">
+          <div>
+            <p className="section-coord">04 / Earlier Academic Builds</p>
+            <h2 id="archive-heading" className="archive-title">
+              ARCHIVE
+            </h2>
+          </div>
+          <p className="section-lead">
+            Foundational Python desktop projects exploring classical computer vision and Indonesian information retrieval.
+          </p>
+        </div>
+
+        <div className="archive-grid">
+          {archiveProjects.map((item) => (
+            <article key={item.id} className="archive-card" data-reveal="">
+              <button
+                type="button"
+                className="archive-thumb-btn"
+                onClick={() => inspectProject(item)}
+                aria-label={`Inspect ${item.title} screenshot`}
+              >
+                <img
+                  src={item.image}
+                  width={item.width}
+                  height={item.height}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="screen-expand-hint" aria-hidden="true">
+                  <Expand size={14} strokeWidth={1.75} /> Preview
+                </span>
+              </button>
+
+              <div className="archive-body">
+                <div className="archive-meta">
+                  <h3>{item.title}</h3>
+                  <span>{item.date}</span>
+                </div>
+                <p className="archive-subtitle">{item.subtitle}</p>
+                <p className="archive-summary">{item.summary}</p>
+                <ul className="tech-tags archive-tags">
+                  {item.stack.map((tool) => (
+                    <li key={tool}>{tool}</li>
+                  ))}
+                </ul>
+                <a className="btn-inline" href={item.source} target="_blank" rel="noreferrer">
+                  <Github size={15} strokeWidth={1.75} aria-hidden="true" />
+                  View repository <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className="case-dialog archive-dialog"
+        aria-labelledby="archive-dialog-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}
+      >
+        <div className="case-dialog-shell">
+          <div className="case-dialog-topbar">
+            <span className="case-dialog-coord">Archive / {selected.date}</span>
+            <form method="dialog">
+              <button type="submit" className="dialog-close" aria-label="Close archive preview">
+                <X size={18} strokeWidth={1.75} />
+              </button>
+            </form>
+          </div>
+          <div className="case-dialog-body">
+            <img
+              src={selected.image}
+              width={selected.width}
+              height={selected.height}
+              alt={selected.alt}
+              className="dialog-image"
+            />
+            <h3 id="archive-dialog-title" className="dialog-title">
+              {selected.title}
+            </h3>
+            <p className="dialog-role">{selected.subtitle}</p>
+            <p className="archive-dialog-summary">{selected.summary}</p>
+            <a
+              className="btn-inline btn-inline-primary dialog-source-link"
+              href={selected.source}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Github size={16} strokeWidth={1.75} aria-hidden="true" />
+              Open on GitHub <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </dialog>
+    </section>
+  );
+}

@@ -1,46 +1,23 @@
-# My Personal Portfolio (React App)
+# Felix Angga Resky — Backend Engineer
 
-Website portofolio pribadi berbasis **React + Vite** dengan tampilan dark mode, animasi **Framer Motion**, efek latar interaktif desktop (`Starfield`, `Noise`, `CustomCursor`), dan showcase proyek dalam tata letak **BentoGrid**.
+Personal engineering portfolio published at [felixrdev.vercel.app](https://felixrdev.vercel.app/), built with React and Vite. Project screenshots, portrait photography, and self-hosted fonts (`Archivo Black` and `Montserrat`) are bundled locally for fast loading and full reduced-motion support.
 
----
+## Development
 
-## Fitur Utama
+Requires Node.js 20+ and npm. The public CV privacy tests use Poppler's `pdftotext` and `pdfinfo`.
 
-- **Komponen Utama (`src/components/`)**:
-  - `Navbar` — navigasi utama.
-  - `Hero` — bagian perkenalan (lazy-loaded).
-  - `BentoGrid` — grid showcase proyek (termasuk aset untuk GEOMORPH, Hurufin, MINER, SHIELD di `public/`).
-  - `TechMarquee` — daftar teknologi berjalan.
-  - `Starfield`, `Noise`, `CustomCursor`, `AnimatedGradient` — lapisan visual yang dioptimalkan khusus desktop (`useIsMobile`, `useGPUTier`).
-- **Optimasi Performa**: Lazy loading komponen dengan `React.lazy` & `Suspense`, serta deteksi perangkat mobile/GPU tier.
-- **Konfigurasi Deploy**: Siap deploy ke Vercel (`vercel.json`).
-
----
-
-## Teknologi
-
-- **React 18**, **Vite 6**, **Tailwind CSS 3**
-- **Framer Motion 11**, **Radix UI** (`@radix-ui/themes` & primitives), **Lucide React**
-- **Spline** (`@splinetool/react-spline`)
-- **React Router DOM 6**
-
----
-
-## Cara Menjalankan
-
-### Prasyarat
-- Node.js 18+ & npm
-
-### Instalasi & Development
-```bash
-npm install
+```sh
+npm ci
 npm run dev
-```
-
-### Build Produksi
-```bash
-npm run build
+npm run check
 npm run preview
 ```
 
-> *Catatan*: File `.env.example` tersedia sebagai template bila ingin menghubungkan API/email/analytics opsional.
+`npm run check` runs the content/privacy test suite and creates the production build in `dist/`.
+
+## Maintaining Content
+
+- Update projects, open-source contributions, experience, and skills in `src/data/constants.js`. Verify live pull request statuses on GitHub before publishing updates.
+- Keep `public/felix-angga-resky-cv.pdf` free of phone numbers, private repository URLs, and confidential employer details.
+- Keep the 1200 × 630 Open Graph cover in `public/preview.png` aligned with the hero design.
+- `Archivo Black` and `Montserrat` are distributed under the SIL Open Font License (`public/fonts/`).
