@@ -26,7 +26,7 @@ export function useCinematicScroll(onChapterChange) {
       if (!target) return;
       if (lenis) {
         event.preventDefault();
-        lenis.scrollTo(target, { offset: -64, duration: 1.05 });
+        lenis.scrollTo(target, { offset: -56, duration: 1.05 });
         if (window.history?.pushState) {
           window.history.pushState(null, "", hash);
         }
@@ -65,7 +65,7 @@ export function useCinematicScroll(onChapterChange) {
 
       mm = gsap.matchMedia();
 
-      // Shared scroll progress bar & live chapter tracking (all viewports, motion-safe)
+      // Shared scroll progress, chapter telemetry, title masks & fade-ins
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         ScrollTrigger.create({
           start: 0,
@@ -89,7 +89,6 @@ export function useCinematicScroll(onChapterChange) {
           });
         }
 
-        // Masked display title wipes across all scenes
         gsap.utils.toArray("[data-wipe]").forEach((el) => {
           gsap.fromTo(
             el,
@@ -107,7 +106,6 @@ export function useCinematicScroll(onChapterChange) {
           );
         });
 
-        // Subtle narrative fade-rises
         gsap.utils.toArray("[data-fade]").forEach((el) => {
           gsap.fromTo(
             el,
@@ -119,7 +117,7 @@ export function useCinematicScroll(onChapterChange) {
               ease: "power3.out",
               scrollTrigger: {
                 trigger: el,
-                start: "top 88%",
+                start: "top 90%",
                 once: true,
               },
             },
@@ -129,7 +127,7 @@ export function useCinematicScroll(onChapterChange) {
 
       // Desktop-exclusive cinematic choreography (>= 960px)
       mm.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
-        // Scene 00: Hero 3-Layer Depth Scrub
+        // Scene 00: Frameless Hero 3-Layer Depth Scrub
         const heroEl = document.querySelector(".cinema-hero");
         if (heroEl) {
           const heroTl = gsap.timeline({
@@ -141,13 +139,14 @@ export function useCinematicScroll(onChapterChange) {
             },
           });
           heroTl
-            .to(".hero-depth-back", { xPercent: -7, yPercent: -18, opacity: 0.25, ease: "none" }, 0)
-            .to(".hero-depth-portrait", { scale: 0.92, yPercent: 9, opacity: 0.4, ease: "none" }, 0)
-            .to(".hero-depth-front", { xPercent: 8, yPercent: -14, ease: "none" }, 0)
-            .to(".hero-depth-meta", { yPercent: -16, opacity: 0.15, ease: "none" }, 0);
+            .to(".hero-depth-portrait", { scale: 1.07, xPercent: 3, yPercent: 5, opacity: 0.16, ease: "none" }, 0)
+            .to(".hero-depth-back", { xPercent: -5, yPercent: -12, opacity: 0.2, ease: "none" }, 0)
+            .to(".hero-depth-front", { xPercent: -2, yPercent: -18, opacity: 0.15, ease: "none" }, 0)
+            .to(".hero-depth-copy", { yPercent: -14, opacity: 0.15, ease: "none" }, 0)
+            .to(".hero-depth-meta", { yPercent: -18, opacity: 0.1, ease: "none" }, 0);
         }
 
-        // Scene 01: PanganLink Pinned Horizontal Filmstrip
+        // Scene 01: PanganLink 720p-Locked Pinned Horizontal Filmstrip
         const stripSection = document.querySelector(".scene-pangan");
         const stripTrack = document.querySelector(".pangan-track");
         const stripCounter = document.querySelector(".pangan-counter-live");
@@ -162,7 +161,7 @@ export function useCinematicScroll(onChapterChange) {
               pin: true,
               scrub: 0.8,
               start: "top top",
-              end: () => `+=${Math.max(1400, getDistance() * 1.1)}`,
+              end: () => `+=${Math.max(1500, getDistance() * 1.1)}`,
               invalidateOnRefresh: true,
               anticipatePin: 1,
               refreshPriority: 2,
@@ -202,14 +201,14 @@ export function useCinematicScroll(onChapterChange) {
           });
         }
 
-        // Scene 02: SHIELD Slicing Title + Full-Bleed Cinema Expansion
+        // Scene 02: SHIELD Unclipped Giant Title Drift + 3D Console Tilt-to-Flat
         const shieldScene = document.querySelector(".scene-shield");
         if (shieldScene) {
           gsap.fromTo(
             ".shield-giant-title",
-            { xPercent: -5 },
+            { xPercent: -4 },
             {
-              xPercent: 5,
+              xPercent: 4,
               ease: "none",
               scrollTrigger: {
                 trigger: shieldScene,
@@ -220,17 +219,18 @@ export function useCinematicScroll(onChapterChange) {
             },
           );
           gsap.fromTo(
-            ".shield-cinema-stage",
-            { clipPath: "inset(7% 6% 7% 6% round 14px)", scale: 0.96 },
+            ".shield-monolith-frame",
+            { rotateX: 8, scale: 0.93, y: 28 },
             {
-              clipPath: "inset(0% 0% 0% 0% round 10px)",
+              rotateX: 0,
               scale: 1,
+              y: 0,
               ease: "none",
               scrollTrigger: {
-                trigger: ".shield-cinema-stage",
-                start: "top 86%",
-                end: "top 24%",
-                scrub: 0.7,
+                trigger: ".shield-stage-perspective",
+                start: "top 88%",
+                end: "top 26%",
+                scrub: 0.75,
               },
             },
           );
@@ -240,7 +240,7 @@ export function useCinematicScroll(onChapterChange) {
         gsap.utils.toArray(".health-plate-frame").forEach((frame) => {
           gsap.fromTo(
             frame,
-            { y: 36, scale: 0.97 },
+            { y: 34, scale: 0.97 },
             {
               y: 0,
               scale: 1,
@@ -255,14 +255,32 @@ export function useCinematicScroll(onChapterChange) {
           );
         });
 
-        // Scene 04: GEOMORPH Alabaster Asymmetric Counter-Drift
+        // Seamless Polarity Curtain Wipes (stays within 1.25% gutter so zero text clips mid-wipe)
+        gsap.utils.toArray("[data-curtain]").forEach((curtain) => {
+          gsap.fromTo(
+            curtain,
+            { clipPath: "inset(0% 1.25% 0% 1.25% round 20px)" },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 0px)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: curtain,
+                start: "top 96%",
+                end: "top 56%",
+                scrub: 0.65,
+              },
+            },
+          );
+        });
+
+        // Scene 04: GEOMORPH Alabaster Non-Colliding Asymmetric Drift
         const geoScene = document.querySelector(".scene-geomorph");
         if (geoScene) {
           gsap.fromTo(
             ".geo-float-title",
-            { y: 40 },
+            { xPercent: -2 },
             {
-              y: -36,
+              xPercent: 2,
               ease: "none",
               scrollTrigger: {
                 trigger: geoScene,
@@ -274,9 +292,9 @@ export function useCinematicScroll(onChapterChange) {
           );
           gsap.fromTo(
             ".geo-showcase-frame",
-            { y: 24, scale: 0.97 },
+            { y: 20, scale: 0.97 },
             {
-              y: -24,
+              y: -14,
               scale: 1,
               ease: "none",
               scrollTrigger: {
@@ -322,31 +340,140 @@ export function useCinematicScroll(onChapterChange) {
           );
         }
 
-        // Scene 07: Field Photography Triptych Parallax
-        gsap.utils.toArray(".triptych-photo img").forEach((img, idx) => {
+        // Scene 06: Open Source Kinetic Split Title + Asymmetric Slab Drift
+        const ossScene = document.querySelector(".scene-oss");
+        if (ossScene) {
           gsap.fromTo(
-            img,
-            { yPercent: idx % 2 === 0 ? -6 : 6, scale: 1.1 },
+            ".oss-word-left",
+            { xPercent: -5 },
             {
-              yPercent: idx % 2 === 0 ? 6 : -6,
-              scale: 1.1,
+              xPercent: 0,
               ease: "none",
               scrollTrigger: {
-                trigger: img.closest(".triptych-photo"),
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
+                trigger: ossScene,
+                start: "top 90%",
+                end: "top 25%",
+                scrub: 0.7,
               },
             },
           );
-        });
+          gsap.fromTo(
+            ".oss-word-right",
+            { xPercent: 5 },
+            {
+              xPercent: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ossScene,
+                start: "top 90%",
+                end: "top 25%",
+                scrub: 0.7,
+              },
+            },
+          );
+          gsap.fromTo(
+            ".oss-slab-offset",
+            { y: 48 },
+            {
+              y: -16,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".oss-go-diptych",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            },
+          );
+        }
 
-        // Scene 08: Closing Poster Grand Settle
+        // Scene 07: Trajectory Live Crimson Spine + Overlapping Montage Parallax
+        const expScene = document.querySelector(".scene-experience");
+        if (expScene) {
+          gsap.fromTo(
+            ".timeline-spine-fill",
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".history-timeline",
+                start: "top 72%",
+                end: "bottom 55%",
+                scrub: 0.6,
+              },
+            },
+          );
+
+          gsap.fromTo(
+            ".montage-left",
+            { y: 28 },
+            {
+              y: -20,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".field-montage",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.85,
+              },
+            },
+          );
+          gsap.fromTo(
+            ".montage-center",
+            { scale: 0.97 },
+            {
+              scale: 1.01,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".field-montage",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.85,
+              },
+            },
+          );
+          gsap.fromTo(
+            ".montage-right",
+            { y: 42 },
+            {
+              y: -26,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".field-montage",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.85,
+              },
+            },
+          );
+        }
+
+        // Scene 08: Archive Floating Preview Parallax
+        const archiveStage = document.querySelector(".archive-curtain-stage");
+        if (archiveStage) {
+          gsap.fromTo(
+            archiveStage,
+            { y: 32 },
+            {
+              y: -20,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".scene-archive",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            },
+          );
+        }
+
+        // Scene 09: Closing Poster Grand Settle
         const finale = document.querySelector(".closing-poster");
         if (finale) {
           gsap.fromTo(
             ".poster-lockup",
-            { scale: 0.9, y: 36 },
+            { scale: 0.9, y: 34 },
             {
               scale: 1,
               y: 0,
@@ -362,7 +489,6 @@ export function useCinematicScroll(onChapterChange) {
         }
       });
 
-      // Refresh ScrollTrigger once fonts and images finish sizing
       if (document.fonts?.ready) {
         document.fonts.ready.then(() => {
           if (!cancelled) ScrollTrigger.refresh();
@@ -373,7 +499,6 @@ export function useCinematicScroll(onChapterChange) {
       }, 600);
     };
 
-    // Defer setup slightly so initial above-the-fold paint is completely unblocked
     const rafId = window.requestAnimationFrame(() => {
       void setup();
     });

@@ -37,12 +37,12 @@ export default function Archive() {
           </p>
         </div>
 
-        <div className="archive-editorial-split">
+        <div className="archive-cinema-split">
           <div className="archive-index-list">
             {archiveProjects.map((item, idx) => (
               <article
                 key={item.id}
-                className={hovered === idx ? "archive-row is-active" : "archive-row"}
+                className={hovered === idx ? "archive-poster-row is-active" : "archive-poster-row"}
                 onMouseEnter={() => setHovered(idx)}
                 onFocus={() => setHovered(idx)}
               >
@@ -91,16 +91,16 @@ export default function Archive() {
             ))}
           </div>
 
-          <figure className="archive-hover-stage">
+          <figure className="archive-curtain-stage">
             <button
               type="button"
               className="archive-stage-btn"
               data-cursor="Inspect"
               onClick={() => inspectProject(previewItem)}
-              aria-label={`Open full preview of ${previewItem.title}`}
+              aria-label={`Inspect ${previewItem.title} — ${previewItem.subtitle}`}
             >
               <img
-                key={previewItem.src || previewItem.image}
+                key={previewItem.image}
                 src={previewItem.image}
                 width={previewItem.width}
                 height={previewItem.height}
