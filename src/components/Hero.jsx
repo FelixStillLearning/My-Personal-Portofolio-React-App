@@ -1,71 +1,61 @@
-import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, MapPin } from "lucide-react";
+import {
+  ArrowDown,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+} from "lucide-react";
 import { profile } from "../data/constants";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero-band" aria-labelledby="hero-heading">
-      <div className="shell hero-inner">
-        <div className="editorial-rail hero-rail-top hero-stagger-1">
-          <span className="rail-strong">{profile.role}</span>
-          <span className="rail-meta">
+    <section
+      id="top"
+      className="sym-hero"
+      data-scene=""
+      data-chapter="00 / Prologue"
+      aria-labelledby="hero-heading"
+    >
+      <div className="shell sym-hero-shell">
+        <div className="sym-top-rail">
+          <span className="sym-rail-strong">{profile.role}</span>
+          <span className="sym-rail-center">
             <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
             {profile.location}
           </span>
+          <span className="sym-rail-mono">Portfolio 2026</span>
         </div>
 
-        <div className="hero-masthead">
-          <h1 id="hero-heading" className="hero-poster-title">
-            <span className="title-mask">
-              <span className="hero-line hero-line-1">FELIX ANGGA</span>
-            </span>
-            <span className="title-mask">
-              <span className="hero-line hero-line-2 hero-title-accent">RESKY.</span>
-            </span>
-          </h1>
-        </div>
+        <div className="sym-grid sym-hero-stage">
+          <div className="sym-hero-copy">
+            <h1 id="hero-heading" className="sym-hero-title">
+              <span className="title-mask">
+                <span className="hero-line hero-line-1 sym-title-white">FELIX ANGGA</span>
+              </span>
+              <span className="title-mask">
+                <span className="hero-line hero-line-2 sym-title-crimson">RESKY.</span>
+              </span>
+            </h1>
+            <div className="sym-accent-rule" aria-hidden="true" />
+            <p className="sym-hero-bio">{profile.bio}</p>
 
-        <div className="hero-split">
-          <div className="hero-copy hero-stagger-2">
-            <p className="hero-role-lead">
-              Backend Engineer building Go, C++17, and Python/FastAPI systems
-            </p>
-            <p className="hero-bio">{profile.bio}</p>
-
-            <div className="hero-actions hero-stagger-3">
-              <a className="btn btn-primary" href="#projects">
-                Explore projects <ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />
+            <div className="sym-btn-row">
+              <a className="sym-btn sym-btn-primary" href="#panganlink">
+                Begin reel <ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
-              <a className="btn btn-secondary" href={profile.cvPath} download="Felix-Angga-Resky-CV.pdf">
+              <a
+                className="sym-btn sym-btn-secondary"
+                href={profile.cvPath}
+                download="Felix-Angga-Resky-CV.pdf"
+              >
                 Download CV <Download size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
-
-            <div className="hero-links hero-stagger-4">
-              <a href={profile.github} target="_blank" rel="noreferrer">
-                <Github size={16} strokeWidth={1.75} aria-hidden="true" />
-                GitHub <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-              </a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <Linkedin size={16} strokeWidth={1.75} aria-hidden="true" />
-                LinkedIn <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-              </a>
-              <a href={`mailto:${profile.email}`}>
-                {profile.email} <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-              </a>
-            </div>
-
-            <dl className="fact-ledger hero-stagger-4">
-              {profile.facts.map(({ label, value }) => (
-                <div key={label} className="fact-row">
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
-          <div className="hero-portrait-col hero-stagger-3">
-            <figure className="portrait-frame" data-parallax="">
+          <div className="sym-hero-media">
+            <figure className="sym-portrait-frame">
               <img
                 src={profile.portrait}
                 width="848"
@@ -73,18 +63,37 @@ export default function Hero() {
                 alt="Monochrome portrait of Felix Angga Resky"
                 fetchPriority="high"
                 decoding="async"
-                className="portrait-img parallax-media"
+                className="hero-portrait-img"
               />
-              <span className="portrait-rule" aria-hidden="true" />
+              <span className="sym-portrait-bar" aria-hidden="true" />
             </figure>
           </div>
         </div>
 
-        <div className="editorial-rail hero-rail-bottom hero-stagger-4">
-          <span>{profile.availability}</span>
-          <a href="#projects" className="rail-jump">
-            01 Selected systems <ArrowDown size={14} strokeWidth={1.75} aria-hidden="true" />
-          </a>
+        <div className="sym-bottom-bar">
+          {profile.facts.map(({ label, value }) => (
+            <div key={label} className="sym-fact-cell">
+              <span className="sym-cell-label">{label}</span>
+              <span className="sym-cell-value">{value}</span>
+            </div>
+          ))}
+          <div className="sym-fact-cell sym-fact-links">
+            <span className="sym-cell-label">Direct Links</span>
+            <div className="sym-inline-links">
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <Github size={14} strokeWidth={1.75} aria-hidden="true" />
+                GitHub
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                <Linkedin size={14} strokeWidth={1.75} aria-hidden="true" />
+                LinkedIn
+              </a>
+              <a href={`mailto:${profile.email}`}>
+                <Mail size={14} strokeWidth={1.75} aria-hidden="true" />
+                Email
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

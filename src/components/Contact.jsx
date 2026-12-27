@@ -16,35 +16,44 @@ export default function Contact() {
   }
 
   return (
-    <footer id="contact" className="band band-paper closing-band">
+    <footer
+      id="contact"
+      className="scene scene-paper closing-band"
+      data-scene=""
+      data-chapter="09 / Finale"
+    >
       <div className="shell closing-inner">
-        <div className="editorial-rail closing-rail-top" data-reveal="">
+        <div className="editorial-rail closing-rail-top">
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">
             linkedin.com/in/felix-angga-resky
           </a>
         </div>
 
-        <div className="closing-poster" data-reveal="">
+        <div className="closing-poster">
           <h2 className="poster-lockup" aria-label="Ready to contribute.">
             <span className="poster-top-row">
               <span className="title-mask">
-                <span className="poster-ready title-wipe">READY</span>
+                <span className="poster-ready" data-wipe="">
+                  READY
+                </span>
               </span>
               <span className="poster-to-stamp">TO</span>
             </span>
             <span className="title-mask">
-              <span className="poster-contribute title-wipe">CONTRIBUTE.</span>
+              <span className="poster-contribute" data-wipe="">
+                CONTRIBUTE.
+              </span>
             </span>
           </h2>
           <p className="closing-lead">{profile.availability}</p>
 
           <div className="closing-actions">
-            <a className="btn btn-paper-primary" href={`mailto:${profile.email}`}>
+            <a className="sym-btn sym-btn-paper-primary" href={`mailto:${profile.email}`}>
               <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
               Email Felix
             </a>
-            <button type="button" className="btn btn-paper-secondary" onClick={copyEmail}>
+            <button type="button" className="sym-btn sym-btn-paper-secondary" onClick={copyEmail}>
               {copied ? (
                 <>
                   <Check size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -58,7 +67,7 @@ export default function Contact() {
               )}
             </button>
             <a
-              className="btn btn-paper-secondary"
+              className="sym-btn sym-btn-paper-secondary"
               href={profile.cvPath}
               download="Felix-Angga-Resky-CV.pdf"
             >

@@ -3,19 +3,19 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "../data/constants";
 
 const navItems = [
-  { href: "#projects", label: "Projects" },
+  { href: "#panganlink", label: "Work" },
   { href: "#open-source", label: "Open Source" },
   { href: "#experience", label: "Experience" },
   { href: "#archive", label: "Archive" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ activeChapter = "00 / Prologue" }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const toggleRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -40,13 +40,18 @@ export default function Navbar() {
             }
           }}
         >
-          <a className="brand-mark" href="#top" onClick={() => setOpen(false)}>
-            <span className="brand-glyph" aria-hidden="true">
-              <span>F</span>
-              <span className="brand-dot">.</span>
+          <div className="nav-left">
+            <a className="brand-mark" href="#top" onClick={() => setOpen(false)}>
+              <span className="brand-glyph" aria-hidden="true">
+                <span>F</span>
+                <span className="brand-dot">.</span>
+              </span>
+              <span className="brand-name">{profile.handle}</span>
+            </a>
+            <span className="nav-chapter-readout" aria-live="polite">
+              {activeChapter}
             </span>
-            <span className="brand-name">{profile.handle}</span>
-          </a>
+          </div>
 
           <button
             ref={toggleRef}
