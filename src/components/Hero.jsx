@@ -1,107 +1,92 @@
-import React, { Suspense, lazy } from "react";
-import { motion } from "framer-motion";
-import { useIsMobile } from "../hooks/useIsMobile";
-import { useGPUTier } from "../hooks/useGPUTier";
-import AnimatedGradient from "./AnimatedGradient";
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, MapPin } from "lucide-react";
+import { profile } from "../data/constants";
 
-const Spline = lazy(() => import("@splinetool/react-spline"));
-
-const Hero = () => {
-  const isMobile = useIsMobile();
-  const gpuTier = useGPUTier();
-
-  // 3-Tier System
-  const showSpline = !isMobile && gpuTier === 'high';
-  const showAnimatedGradient = !isMobile && (gpuTier === 'medium' || gpuTier === 'low');
-  const showStaticGradient = isMobile;
-
+export default function Hero() {
   return (
-    <section className="relative overflow-hidden isolate py-28 md:py-36">
-      {/* Tier 1: Full Spline 3D - HIGH-END GPU (NVIDIA, AMD, Apple M) */}
-      {showSpline && (
-        <Suspense fallback={<AnimatedGradient />}>
-          <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.45]">
-            <Spline scene="https://prod.spline.design/EF7JOSsHLk16Tlw9/scene.splinecode" />
-          </div>
-        </Suspense>
-      )}
+    <section id="top" className="hero-band" aria-labelledby="hero-heading">
+      <div className="shell hero-inner">
+        <div className="editorial-rail hero-rail-top hero-stagger-1">
+          <span className="rail-strong">{profile.role}</span>
+          <span className="rail-meta">
+            <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
+            {profile.location}
+          </span>
+        </div>
 
-      {/* Tier 2: Animated Gradient - INTEGRATED GPU (Intel HD, etc) */}
-      {showAnimatedGradient && <AnimatedGradient />}
+        <div className="hero-masthead">
+          <h1 id="hero-heading" className="hero-poster-title">
+            <span className="title-mask">
+              <span className="hero-line hero-line-1">FELIX ANGGA</span>
+            </span>
+            <span className="title-mask">
+              <span className="hero-line hero-line-2 hero-title-accent">RESKY.</span>
+            </span>
+          </h1>
+        </div>
 
-      {/* Tier 3: Static Gradient - MOBILE */}
-      {showStaticGradient && (
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-cyan-900/20" />
-      )}
-
-      <div className="max-w-6xl px-4 mx-auto">
-        {/* Mobile: No animations for better performance */}
-        {isMobile ? (
-          <div className="max-w-3xl">
-            <h1 className="text-5xl font-semibold tracking-tight md:text-7xl text-zinc-100">
-              Engineering Intelligence into Reality.
-            </h1>
-
-            <p className="mt-6 text-lg leading-relaxed text-zinc-400">
-              Informatics Student passionate about Computer Vision and IoT with robust Backend Engineering. Architecting the infrastructure that makes intelligent systems
+        <div className="hero-split">
+          <div className="hero-copy hero-stagger-2">
+            <p className="hero-role-lead">
+              Backend Engineer building Go, C++17, and Python/FastAPI systems
             </p>
+            <p className="hero-bio">{profile.bio}</p>
 
-            <div className="flex items-center gap-4 mt-8">
-              <a
-                href="#projects"
-                className="px-6 py-3 text-sm transition-colors border rounded-full cursor-target border-zinc-700/50 bg-white/5 text-zinc-100 hover:bg-white/10"
-              >
-                Explore Work
+            <div className="hero-actions hero-stagger-3">
+              <a className="btn btn-primary" href="#projects">
+                Explore projects <ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
-              <span className="font-mono text-xs text-zinc-400">AVAILABLE FOR WORK</span>
+              <a className="btn btn-secondary" href={profile.cvPath} download="Felix-Angga-Resky-CV.pdf">
+                Download CV <Download size={16} strokeWidth={1.75} aria-hidden="true" />
+              </a>
             </div>
-          </div>
-        ) : (
-          /* Desktop: Full animated experience */
-          <motion.div
-            initial="hidden"
-            animate="show"
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              show: { opacity: 1, y: 0, transition: { staggerChildren: 0.08 } },
-            }}
-            className="max-w-3xl"
-          >
-            <motion.h1
-              variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
-              className="text-5xl font-semibold tracking-tight md:text-7xl text-zinc-100"
-            >
-              Engineering Intelligence into Reality.
-            </motion.h1>
 
-            <motion.p
-              variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
-              className="mt-6 text-lg leading-relaxed text-zinc-400"
-            >
-              Informatics Student passionate about Computer Vision and IoT with robust Backend Engineering. Architecting the infrastructure that makes intelligent systems
-            </motion.p>
-
-            <motion.div
-              variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
-              className="flex items-center gap-4 mt-8"
-            >
-              <a
-                href="#projects"
-                className="px-6 py-3 text-sm transition-colors border rounded-full cursor-target border-zinc-700/50 bg-white/5 text-zinc-100 hover:bg-white/10"
-              >
-                Explore Work
+            <div className="hero-links hero-stagger-4">
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                <Github size={16} strokeWidth={1.75} aria-hidden="true" />
+                GitHub <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
               </a>
-              <span className="font-mono text-xs text-zinc-400">AVAILABLE FOR WORK</span>
-            </motion.div>
-          </motion.div>
-        )}
-      </div>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                <Linkedin size={16} strokeWidth={1.75} aria-hidden="true" />
+                LinkedIn <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+              <a href={`mailto:${profile.email}`}>
+                {profile.email} <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </div>
 
-      {/* Subtle gradient edges */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#09090b] to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#09090b] to-transparent" />
+            <dl className="fact-ledger hero-stagger-4">
+              {profile.facts.map(({ label, value }) => (
+                <div key={label} className="fact-row">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="hero-portrait-col hero-stagger-3">
+            <figure className="portrait-frame" data-parallax="">
+              <img
+                src={profile.portrait}
+                width="848"
+                height="674"
+                alt="Monochrome portrait of Felix Angga Resky"
+                fetchPriority="high"
+                decoding="async"
+                className="portrait-img parallax-media"
+              />
+              <span className="portrait-rule" aria-hidden="true" />
+            </figure>
+          </div>
+        </div>
+
+        <div className="editorial-rail hero-rail-bottom hero-stagger-4">
+          <span>{profile.availability}</span>
+          <a href="#projects" className="rail-jump">
+            01 Selected systems <ArrowDown size={14} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
     </section>
   );
-};
-
-export default Hero;
+}
