@@ -1,26 +1,21 @@
-import { useState } from "react";
 import Archive from "./components/Archive";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import OpenSource from "./components/OpenSource";
-import PointerReticle from "./components/PointerReticle";
 import Projects from "./components/Projects";
-import { useCinematicScroll } from "./hooks/useCinematicScroll";
+import { useScrollMotion } from "./hooks/useScrollMotion";
 
 export default function App() {
-  const [activeChapter, setActiveChapter] = useState("00 / Prologue");
-  useCinematicScroll(setActiveChapter);
+  useScrollMotion();
 
   return (
     <>
-      <a className="skip-link" href="#panganlink">
-        Skip to selected work
+      <a className="skip-link" href="#projects">
+        Skip to projects
       </a>
-      <div className="film-grain" aria-hidden="true" />
-      <PointerReticle />
-      <Navbar activeChapter={activeChapter} />
+      <Navbar />
       <main id="main">
         <Hero />
         <Projects />

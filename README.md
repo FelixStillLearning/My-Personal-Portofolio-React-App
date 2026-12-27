@@ -1,6 +1,6 @@
 # Felix Angga Resky — Backend Engineer
 
-Personal engineering portfolio published at [felixrdev.vercel.app](https://felixrdev.vercel.app/), built with React, Vite, GSAP ScrollTrigger, and Lenis smooth scrolling. Project screenshots, portrait photography, and self-hosted fonts (`Archivo Black` and `Montserrat`) are bundled locally for fast loading and full `prefers-reduced-motion` support.
+Personal engineering portfolio published at [felixrdev.vercel.app](https://felixrdev.vercel.app/), built with React and Vite. Project screenshots, portrait photography, and self-hosted fonts (`Archivo Black` and `Montserrat`) are bundled locally for fast loading and full reduced-motion support.
 
 ## Development
 
