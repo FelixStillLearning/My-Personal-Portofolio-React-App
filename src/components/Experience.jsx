@@ -10,7 +10,9 @@ export default function Experience() {
           <div>
             <p className="section-coord">03 / Career &amp; Academic Track</p>
             <h2 id="experience-heading" className="section-title">
-              EXPERIENCE &amp; STACK
+              <span className="title-mask">
+                <span className="title-wipe">EXPERIENCE &amp; STACK</span>
+              </span>
             </h2>
           </div>
           <p className="section-lead">
@@ -51,27 +53,33 @@ export default function Experience() {
 
           <aside className="history-photos" aria-label="Academic and lab environment" data-reveal="">
             {labPhoto && (
-              <figure className="photo-card">
-                <img
-                  src={labPhoto.src}
-                  width="600"
-                  height="337"
-                  alt={labPhoto.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
+              <figure className="photo-card" data-parallax="">
+                <div className="photo-crop">
+                  <img
+                    src={labPhoto.src}
+                    width="600"
+                    height="337"
+                    alt={labPhoto.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="parallax-media"
+                  />
+                </div>
                 <figcaption>{labPhoto.caption}</figcaption>
               </figure>
             )}
-            <figure className="photo-card">
-              <img
-                src={education.photo.src}
-                width="600"
-                height="337"
-                alt={education.photo.alt}
-                loading="lazy"
-                decoding="async"
-              />
+            <figure className="photo-card" data-parallax="">
+              <div className="photo-crop">
+                <img
+                  src={education.photo.src}
+                  width="600"
+                  height="337"
+                  alt={education.photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="parallax-media"
+                />
+              </div>
               <figcaption>{education.photo.caption}</figcaption>
             </figure>
           </aside>
@@ -79,15 +87,18 @@ export default function Experience() {
 
         <div className="skills-block" data-reveal="">
           <div className="skills-visual">
-            <figure className="photo-card photo-card-wide">
-              <img
-                src={workspacePhoto.src}
-                width="600"
-                height="337"
-                alt={workspacePhoto.alt}
-                loading="lazy"
-                decoding="async"
-              />
+            <figure className="photo-card photo-card-wide" data-parallax="">
+              <div className="photo-crop">
+                <img
+                  src={workspacePhoto.src}
+                  width="600"
+                  height="337"
+                  alt={workspacePhoto.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="parallax-media"
+                />
+              </div>
               <figcaption>{workspacePhoto.caption}</figcaption>
             </figure>
           </div>

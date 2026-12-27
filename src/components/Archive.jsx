@@ -19,7 +19,9 @@ export default function Archive() {
           <div>
             <p className="section-coord">04 / Earlier Academic Builds</p>
             <h2 id="archive-heading" className="archive-title">
-              ARCHIVE
+              <span className="title-mask">
+                <span className="title-wipe">ARCHIVE</span>
+              </span>
             </h2>
           </div>
           <p className="section-lead">
@@ -44,6 +46,7 @@ export default function Archive() {
                   loading="lazy"
                   decoding="async"
                 />
+                <span className="screen-accent-bar" aria-hidden="true" />
                 <span className="screen-expand-hint" aria-hidden="true">
                   <Expand size={14} strokeWidth={1.75} /> Preview
                 </span>
@@ -56,15 +59,20 @@ export default function Archive() {
                 </div>
                 <p className="archive-subtitle">{item.subtitle}</p>
                 <p className="archive-summary">{item.summary}</p>
-                <ul className="tech-tags archive-tags">
-                  {item.stack.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-                <a className="btn-inline" href={item.source} target="_blank" rel="noreferrer">
-                  <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-                  View repository <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                </a>
+                <p className="archive-stack-line">{item.stack.join(" / ")}</p>
+                <div className="archive-actions">
+                  <button
+                    type="button"
+                    className="btn-inline archive-preview-cta"
+                    onClick={() => inspectProject(item)}
+                  >
+                    Details <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                  <a className="btn-inline" href={item.source} target="_blank" rel="noreferrer">
+                    <Github size={15} strokeWidth={1.75} aria-hidden="true" />
+                    GitHub <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -101,6 +109,11 @@ export default function Archive() {
             </h3>
             <p className="dialog-role">{selected.subtitle}</p>
             <p className="archive-dialog-summary">{selected.summary}</p>
+            <ul className="tech-tags dialog-tags">
+              {selected.stack.map((tool) => (
+                <li key={tool}>{tool}</li>
+              ))}
+            </ul>
             <a
               className="btn-inline btn-inline-primary dialog-source-link"
               href={selected.source}

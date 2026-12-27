@@ -27,11 +27,15 @@ export default function Contact() {
 
         <div className="closing-poster" data-reveal="">
           <h2 className="poster-lockup" aria-label="Ready to contribute.">
-            <span className="poster-ready-wrap">
-              <span className="poster-ready">READY</span>
-              <span className="poster-to">TO</span>
+            <span className="poster-top-row">
+              <span className="title-mask">
+                <span className="poster-ready title-wipe">READY</span>
+              </span>
+              <span className="poster-to-stamp">TO</span>
             </span>
-            <span className="poster-contribute">CONTRIBUTE.</span>
+            <span className="title-mask">
+              <span className="poster-contribute title-wipe">CONTRIBUTE.</span>
+            </span>
           </h2>
           <p className="closing-lead">{profile.availability}</p>
 

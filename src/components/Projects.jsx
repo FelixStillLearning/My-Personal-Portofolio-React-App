@@ -7,6 +7,7 @@ function ProjectSpread({ project, index, onOpenCase }) {
   const currentScreen = project.screens[activeScreen] || project.screens[0];
   const isReversed = index % 2 === 1;
   const hasMultipleScreens = project.screens.length > 1;
+  const stackLine = (project.coreStack || project.stack.slice(0, 4)).join(" / ");
 
   return (
     <article
@@ -20,6 +21,7 @@ function ProjectSpread({ project, index, onOpenCase }) {
             type="button"
             className="screen-preview-btn"
             data-tone={currentScreen.tone || "dark"}
+            data-parallax=""
             onClick={() => onOpenCase(index, activeScreen)}
             aria-label={`Inspect ${project.title} — ${currentScreen.label}`}
           >
@@ -31,10 +33,11 @@ function ProjectSpread({ project, index, onOpenCase }) {
               alt={currentScreen.alt}
               loading="lazy"
               decoding="async"
-              className="screen-image"
+              className="screen-image parallax-media"
             />
+            <span className="screen-accent-bar" aria-hidden="true" />
             <span className="screen-expand-hint" aria-hidden="true">
-              <Expand size={15} strokeWidth={1.75} /> Full view
+              <Expand size={15} strokeWidth={1.75} /> Case study
             </span>
           </button>
         </div>
@@ -64,38 +67,28 @@ function ProjectSpread({ project, index, onOpenCase }) {
           <span className="project-date">{project.date}</span>
         </div>
 
-        <h3 className="project-title">{project.title}</h3>
+        <h3 className="project-title">
+          <span className="title-mask">
+            <span className="title-wipe">{project.title}</span>
+          </span>
+        </h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-role">{project.role}</p>
 
         {project.privateRepoNote && (
           <p className="project-scope-note">
-            <Lock size={14} strokeWidth={1.75} aria-hidden="true" />
+            <Lock size={13} strokeWidth={1.75} aria-hidden="true" />
             {project.privateRepoNote}
           </p>
         )}
 
         <p className="project-summary">{project.summary}</p>
 
-        {project.highlights && (
-          <ul className="project-highlights" aria-label="Verified scope facts">
-            {project.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        )}
+        {project.keyFact && <p className="project-key-fact">{project.keyFact}</p>}
 
-        <ol className="project-flow" aria-label={`${project.title} system flow`}>
-          {project.flow.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-
-        <ul className="tech-tags" aria-label={`${project.title} technologies`}>
-          {project.stack.map((tool) => (
-            <li key={tool}>{tool}</li>
-          ))}
-        </ul>
+        <p className="project-stack-line" aria-label={`${project.title} core stack`}>
+          {stackLine}
+        </p>
 
         <div className="project-actions">
           <button
@@ -104,22 +97,17 @@ function ProjectSpread({ project, index, onOpenCase }) {
             onClick={() => onOpenCase(index, activeScreen)}
             aria-haspopup="dialog"
           >
-            Read case study <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+            Case study &amp; architecture <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
           </button>
 
           {project.source ? (
-            <a
-              className="btn-inline"
-              href={project.source}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="btn-inline" href={project.source} target="_blank" rel="noreferrer">
               <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-              View source <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              Source <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
             </a>
           ) : (
             <span className="source-private-label">
-              {project.privateRepoNote ? "Private team repository" : "No public repository"}
+              {project.privateRepoNote ? "Private team repo" : "No public repo"}
             </span>
           )}
         </div>
@@ -160,7 +148,9 @@ export default function Projects() {
             <div>
               <p className="section-coord">01 / Selected Systems</p>
               <h2 id="projects-heading" className="section-title">
-                FEATURED WORK
+                <span className="title-mask">
+                  <span className="title-wipe">FEATURED WORK</span>
+                </span>
               </h2>
             </div>
             <div className="section-header-right">
@@ -176,12 +166,7 @@ export default function Projects() {
 
           <div className="spreads-stack">
             {darkProjects.map(({ item, idx }) => (
-              <ProjectSpread
-                key={item.id}
-                project={item}
-                index={idx}
-                onOpenCase={openCase}
-              />
+              <ProjectSpread key={item.id} project={item} index={idx} onOpenCase={openCase} />
             ))}
           </div>
         </div>
@@ -196,12 +181,7 @@ export default function Projects() {
 
           <div className="spreads-stack">
             {lightProjects.map(({ item, idx }) => (
-              <ProjectSpread
-                key={item.id}
-                project={item}
-                index={idx}
-                onOpenCase={openCase}
-              />
+              <ProjectSpread key={item.id} project={item} index={idx} onOpenCase={openCase} />
             ))}
           </div>
         </div>

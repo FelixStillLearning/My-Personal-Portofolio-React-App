@@ -9,7 +9,12 @@ export default function OpenSource() {
           <div className="split-sticky" data-reveal="">
             <p className="section-coord">02 / Public Engineering</p>
             <h2 id="oss-heading" className="section-title">
-              OPEN SOURCE
+              <span className="title-mask">
+                <span className="title-wipe">OPEN</span>
+              </span>
+              <span className="title-mask">
+                <span className="title-wipe">SOURCE</span>
+              </span>
             </h2>
             <p className="section-lead">
               Pull requests across Go networking, media streaming, and Linux desktop tooling. Pull request statuses are verified directly against GitHub.

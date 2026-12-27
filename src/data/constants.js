@@ -58,7 +58,8 @@ export const projects = [
     date: "2026",
     theme: "dark",
     summary:
-      "Microservices marketplace connecting farmers directly with buyers, backed by a Go Gin service, Midtrans payment handling, and automated AWS ECS Fargate deployments.",
+      "Farmer-to-buyer marketplace backed by Go Gin order/payment APIs, Midtrans integration, and automated AWS ECS Fargate deployments.",
+    coreStack: ["Go (Gin, GORM)", "MySQL", "AWS ECS Fargate", "GitHub Actions"],
     stack: ["Go", "Gin", "GORM", "MySQL", "FastAPI", "React", "AWS ECS Fargate", "GitHub Actions", "Midtrans"],
     flow: ["React & FastAPI", "Go Gin API & Midtrans", "MySQL", "GitHub Actions → ECR → ECS"],
     details: [
@@ -88,7 +89,8 @@ export const projects = [
     date: "Sep 2025 – Jan 2026",
     theme: "dark",
     summary:
-      "Smart home security ecosystem separating concurrent ESP32 MQTT telemetry in Go from biometric face-recognition inference in Flask and OpenCV.",
+      "IoT security ecosystem separating concurrent ESP32 MQTT telemetry in Go from Flask/OpenCV face-recognition inference.",
+    coreStack: ["Go (GORM)", "MQTT", "Flask / OpenCV", "ESP32"],
     stack: ["Go", "GORM", "MQTT", "Python", "Flask", "OpenCV", "ESP32", "MySQL", "Flutter", "React"],
     flow: ["ESP32 Devices", "MQTT Streams", "Go Core Service", "Flask OpenCV & Clients"],
     details: [
@@ -126,7 +128,9 @@ export const projects = [
     date: "2026",
     theme: "dark",
     summary:
-      "FastAPI screening service combining free-text LLM symptom extraction with deterministic forward-chaining rules and OSRM routing to nearby clinics.",
+      "FastAPI screening service pairing free-text LLM symptom extraction with deterministic forward chaining and OSRM clinic routing.",
+    keyFact: "131 symptoms / 41 diseases / 49 health facilities",
+    coreStack: ["FastAPI", "LLM API", "Leaflet", "OSRM"],
     stack: ["FastAPI", "Python", "LLM API", "React", "TypeScript", "Leaflet", "OSRM"],
     flow: ["Free-Text Input", "LLM Extraction", "Forward Chaining (131 / 41)", "OSRM Route (49 Clinics)"],
     highlights: ["131 symptoms", "41 diseases", "49 nearby health facilities"],
@@ -155,7 +159,8 @@ export const projects = [
     date: "Dec 2025 – Jan 2026",
     theme: "light",
     summary:
-      "FastAPI backend orchestrating real-time ONNX facial-emotion inference and a Mamdani fuzzy-logic engine to adapt 3D geometry difficulty as students learn.",
+      "FastAPI backend coordinating ONNX facial-emotion inference and a Mamdani fuzzy-logic engine to adapt 3D geometry difficulty live.",
+    coreStack: ["FastAPI", "SQLModel", "ONNX", "Next.js"],
     stack: ["Python", "FastAPI", "SQLModel", "ONNX", "LLM API", "Next.js", "TypeScript"],
     flow: ["ONNX Facial Emotion", "Mamdani Fuzzy Engine", "FastAPI & SQLModel", "Adaptive Next.js UI"],
     details: [
@@ -210,7 +215,9 @@ export const projects = [
     theme: "light",
     privateRepoNote: "Private team course project for Posyandu Mawar 1",
     summary:
-      "Team course project for Posyandu Mawar 1 where I served strictly as Frontend & Quality Engineer—shipping 55 merged PRs across UI screens, Buku KIA charts, and CI quality gates.",
+      "Team course project for Posyandu Mawar 1 (Frontend & Quality Engineer scope): Buku KIA charts, KPSP/MPASI UI, and Admin test/CI gates.",
+    keyFact: "55 merged PRs / Frontend & Quality scope / zero backend schema changes",
+    coreStack: ["Next.js 16", "React 19", "TypeScript", "Recharts"],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Radix UI", "Recharts", "Drizzle ORM", "PostgreSQL"],
     flow: ["Buku KIA & KPSP/MPASI UI", "Modular View Refactors", "Admin Contract Tests (#43)", "Unified CI Check (#89)"],
     highlights: ["55 merged PRs", "Frontend & Quality scope", "Zero backend schema changes"],
