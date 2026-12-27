@@ -4,7 +4,9 @@ import { archiveProjects } from "../data/constants";
 
 export default function Archive() {
   const dialogRef = useRef(null);
+  const [hovered, setHovered] = useState(0);
   const [selected, setSelected] = useState(archiveProjects[0]);
+  const previewItem = archiveProjects[hovered] || archiveProjects[0];
 
   function inspectProject(item) {
     setSelected(item);
@@ -13,69 +15,106 @@ export default function Archive() {
   }
 
   return (
-    <section id="archive" className="band band-dark band-archive" aria-labelledby="archive-heading">
+    <section
+      id="archive"
+      className="scene scene-dark scene-archive"
+      data-scene=""
+      data-chapter="08 / Archive"
+      aria-labelledby="archive-heading"
+    >
       <div className="shell">
-        <div className="archive-header" data-reveal="">
+        <div className="archive-top" data-fade="">
           <div>
-            <p className="section-coord">04 / Earlier Academic Builds</p>
-            <h2 id="archive-heading" className="archive-title">
+            <p className="scene-coord">08 / Earlier Academic Builds</p>
+            <h2 id="archive-heading" className="archive-heading">
               <span className="title-mask">
-                <span className="title-wipe">ARCHIVE</span>
+                <span data-wipe="">ARCHIVE</span>
               </span>
             </h2>
           </div>
-          <p className="section-lead">
+          <p className="scene-body">
             Foundational Python desktop projects exploring classical computer vision and Indonesian information retrieval.
           </p>
         </div>
 
-        <div className="archive-grid">
-          {archiveProjects.map((item) => (
-            <article key={item.id} className="archive-card" data-reveal="">
-              <button
-                type="button"
-                className="archive-thumb-btn"
-                onClick={() => inspectProject(item)}
-                aria-label={`Inspect ${item.title} screenshot`}
+        <div className="archive-editorial-split">
+          <div className="archive-index-list">
+            {archiveProjects.map((item, idx) => (
+              <article
+                key={item.id}
+                className={hovered === idx ? "archive-row is-active" : "archive-row"}
+                onMouseEnter={() => setHovered(idx)}
+                onFocus={() => setHovered(idx)}
               >
-                <img
-                  src={item.image}
-                  width={item.width}
-                  height={item.height}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="screen-accent-bar" aria-hidden="true" />
-                <span className="screen-expand-hint" aria-hidden="true">
-                  <Expand size={14} strokeWidth={1.75} /> Preview
-                </span>
-              </button>
+                <button
+                  type="button"
+                  className="archive-mobile-thumb"
+                  onClick={() => inspectProject(item)}
+                  aria-label={`Preview ${item.title}`}
+                >
+                  <img
+                    src={item.image}
+                    width={item.width}
+                    height={item.height}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
 
-              <div className="archive-body">
-                <div className="archive-meta">
-                  <h3>{item.title}</h3>
-                  <span>{item.date}</span>
+                <div className="archive-row-body">
+                  <div className="archive-row-head">
+                    <span className="archive-row-num">0{idx + 1}</span>
+                    <h3>{item.title}</h3>
+                    <span className="archive-row-year">{item.date}</span>
+                  </div>
+                  <p className="archive-subtitle">{item.subtitle}</p>
+                  <p className="archive-row-stack">{item.stack.join(" / ")}</p>
+
+                  <div className="archive-row-actions">
+                    <button
+                      type="button"
+                      className="btn-inline"
+                      onClick={() => inspectProject(item)}
+                      aria-haspopup="dialog"
+                    >
+                      <Expand size={14} strokeWidth={1.75} aria-hidden="true" />
+                      Preview
+                    </button>
+                    <a className="btn-inline" href={item.source} target="_blank" rel="noreferrer">
+                      <Github size={14} strokeWidth={1.75} aria-hidden="true" />
+                      GitHub <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-                <p className="archive-subtitle">{item.subtitle}</p>
-                <p className="archive-summary">{item.summary}</p>
-                <p className="archive-stack-line">{item.stack.join(" / ")}</p>
-                <div className="archive-actions">
-                  <button
-                    type="button"
-                    className="btn-inline archive-preview-cta"
-                    onClick={() => inspectProject(item)}
-                  >
-                    Details <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </button>
-                  <a className="btn-inline" href={item.source} target="_blank" rel="noreferrer">
-                    <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-                    GitHub <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
+
+          <figure className="archive-hover-stage">
+            <button
+              type="button"
+              className="archive-stage-btn"
+              data-cursor="Inspect"
+              onClick={() => inspectProject(previewItem)}
+              aria-label={`Open full preview of ${previewItem.title}`}
+            >
+              <img
+                key={previewItem.src || previewItem.image}
+                src={previewItem.image}
+                width={previewItem.width}
+                height={previewItem.height}
+                alt={previewItem.alt}
+                loading="lazy"
+                decoding="async"
+                className="archive-stage-img"
+              />
+            </button>
+            <figcaption className="plate-caption">
+              <span>{previewItem.title}</span>
+              <span>{previewItem.subtitle}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 

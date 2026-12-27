@@ -4,26 +4,30 @@ export default function Experience() {
   const labPhoto = experience.find((item) => item.photo)?.photo;
 
   return (
-    <section id="experience" className="band band-surface" aria-labelledby="experience-heading">
+    <section
+      id="experience"
+      className="scene scene-obsidian scene-experience"
+      data-scene=""
+      data-chapter="07 / Experience"
+      aria-labelledby="experience-heading"
+    >
       <div className="shell">
-        <div className="section-header" data-reveal="">
-          <div>
-            <p className="section-coord">03 / Career &amp; Academic Track</p>
-            <h2 id="experience-heading" className="section-title">
+        <div className="exp-layout">
+          <div className="exp-sticky-header" data-fade="">
+            <p className="scene-coord">07 / Career &amp; Academic Track</p>
+            <h2 id="experience-heading" className="scene-mega-title">
               <span className="title-mask">
-                <span className="title-wipe">EXPERIENCE &amp; STACK</span>
+                <span data-wipe="">TRAJECTORY</span>
               </span>
             </h2>
+            <p className="scene-body">
+              Backend internship delivery, database mentoring, academic systems research, and everyday production tooling.
+            </p>
           </div>
-          <p className="section-lead">
-            Backend internship delivery, database mentoring, academic systems research, and day-to-day engineering tools.
-          </p>
-        </div>
 
-        <div className="history-grid">
           <div className="history-timeline">
             {experience.map(({ role, organization, date, bullets }) => (
-              <article key={`${role}-${organization}`} className="history-item" data-reveal="">
+              <article key={`${role}-${organization}`} className="history-item" data-fade="">
                 <div className="history-head">
                   <div>
                     <h3 className="history-role">{role}</h3>
@@ -39,7 +43,7 @@ export default function Experience() {
               </article>
             ))}
 
-            <article className="history-item history-education" data-reveal="">
+            <article className="history-item history-education" data-fade="">
               <div className="history-head">
                 <div>
                   <h3 className="history-role">{education.degree}</h3>
@@ -50,70 +54,62 @@ export default function Experience() {
               <p className="education-gpa">GPA {education.gpa}</p>
             </article>
           </div>
-
-          <aside className="history-photos" aria-label="Academic and lab environment" data-reveal="">
-            {labPhoto && (
-              <figure className="photo-card" data-parallax="">
-                <div className="photo-crop">
-                  <img
-                    src={labPhoto.src}
-                    width="600"
-                    height="337"
-                    alt={labPhoto.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="parallax-media"
-                  />
-                </div>
-                <figcaption>{labPhoto.caption}</figcaption>
-              </figure>
-            )}
-            <figure className="photo-card" data-parallax="">
-              <div className="photo-crop">
-                <img
-                  src={education.photo.src}
-                  width="600"
-                  height="337"
-                  alt={education.photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="parallax-media"
-                />
-              </div>
-              <figcaption>{education.photo.caption}</figcaption>
-            </figure>
-          </aside>
         </div>
 
-        <div className="skills-block" data-reveal="">
-          <div className="skills-visual">
-            <figure className="photo-card photo-card-wide" data-parallax="">
-              <div className="photo-crop">
+        <div className="field-triptych" aria-label="Academic and workstation photography">
+          {labPhoto && (
+            <figure className="triptych-photo triptych-a">
+              <div className="triptych-crop">
                 <img
-                  src={workspacePhoto.src}
+                  src={labPhoto.src}
                   width="600"
                   height="337"
-                  alt={workspacePhoto.alt}
+                  alt={labPhoto.alt}
                   loading="lazy"
                   decoding="async"
-                  className="parallax-media"
                 />
               </div>
-              <figcaption>{workspacePhoto.caption}</figcaption>
+              <figcaption>{labPhoto.caption}</figcaption>
             </figure>
-          </div>
+          )}
+          <figure className="triptych-photo triptych-b">
+            <div className="triptych-crop">
+              <img
+                src={education.photo.src}
+                width="600"
+                height="337"
+                alt={education.photo.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{education.photo.caption}</figcaption>
+          </figure>
+          <figure className="triptych-photo triptych-c">
+            <div className="triptych-crop">
+              <img
+                src={workspacePhoto.src}
+                width="600"
+                height="337"
+                alt={workspacePhoto.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{workspacePhoto.caption}</figcaption>
+          </figure>
+        </div>
 
-          <div className="skills-matrix">
-            <h3 className="skills-heading">Technical capabilities</h3>
-            <dl className="skills-list">
-              {skills.map(({ category, items }) => (
-                <div key={category} className="skills-row">
-                  <dt>{category}</dt>
-                  <dd>{items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="skills-ledger-wrap" data-fade="">
+          <h3 className="skills-heading">Technical capabilities</h3>
+          <dl className="skills-list">
+            {skills.map(({ category, items }) => (
+              <div key={category} className="skills-row">
+                <dt>{category}</dt>
+                <dd>{items.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

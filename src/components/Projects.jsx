@@ -2,132 +2,12 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, Github, Lock, X } from "lucide-react";
 import { github, projects } from "../data/constants";
 
-function ProjectSpread({ project, index, onOpenCase }) {
-  const [activeScreen, setActiveScreen] = useState(0);
-  const currentScreen = project.screens[activeScreen] || project.screens[0];
-  const isReversed = index % 2 === 1;
-  const hasMultipleScreens = project.screens.length > 1;
-  const stackLine = (project.coreStack || project.stack.slice(0, 4)).join(" / ");
-
-  return (
-    <article
-      id={project.id}
-      className={isReversed ? "project-spread is-reversed" : "project-spread"}
-      data-reveal=""
-    >
-      <div className="project-visual-col">
-        <div className="screen-stage" data-tone={currentScreen.tone || "dark"}>
-          <button
-            type="button"
-            className="screen-preview-btn"
-            data-tone={currentScreen.tone || "dark"}
-            data-parallax=""
-            onClick={() => onOpenCase(index, activeScreen)}
-            aria-label={`Inspect ${project.title} — ${currentScreen.label}`}
-          >
-            <img
-              key={currentScreen.src}
-              src={currentScreen.src}
-              width={currentScreen.width}
-              height={currentScreen.height}
-              alt={currentScreen.alt}
-              loading="lazy"
-              decoding="async"
-              className="screen-image parallax-media"
-            />
-            <span className="screen-accent-bar" aria-hidden="true" />
-            <span className="screen-expand-hint" aria-hidden="true">
-              <Expand size={15} strokeWidth={1.75} /> Case study
-            </span>
-          </button>
-        </div>
-
-        {hasMultipleScreens && (
-          <div className="screen-switcher" role="tablist" aria-label={`${project.title} screenshots`}>
-            {project.screens.map((screen, screenIdx) => (
-              <button
-                key={screen.src}
-                type="button"
-                role="tab"
-                aria-selected={screenIdx === activeScreen}
-                className={screenIdx === activeScreen ? "screen-tab is-active" : "screen-tab"}
-                onClick={() => setActiveScreen(screenIdx)}
-              >
-                <span className="screen-tab-num">0{screenIdx + 1}</span>
-                <span>{screen.label}</span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="project-copy-col">
-        <div className="project-meta-row">
-          <span className="project-index">{project.index}</span>
-          <span className="project-date">{project.date}</span>
-        </div>
-
-        <h3 className="project-title">
-          <span className="title-mask">
-            <span className="title-wipe">{project.title}</span>
-          </span>
-        </h3>
-        <p className="project-subtitle">{project.subtitle}</p>
-        <p className="project-role">{project.role}</p>
-
-        {project.privateRepoNote && (
-          <p className="project-scope-note">
-            <Lock size={13} strokeWidth={1.75} aria-hidden="true" />
-            {project.privateRepoNote}
-          </p>
-        )}
-
-        <p className="project-summary">{project.summary}</p>
-
-        {project.keyFact && <p className="project-key-fact">{project.keyFact}</p>}
-
-        <p className="project-stack-line" aria-label={`${project.title} core stack`}>
-          {stackLine}
-        </p>
-
-        <div className="project-actions">
-          <button
-            type="button"
-            className="btn-inline btn-inline-primary"
-            onClick={() => onOpenCase(index, activeScreen)}
-            aria-haspopup="dialog"
-          >
-            Case study &amp; architecture <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-          </button>
-
-          {project.source ? (
-            <a className="btn-inline" href={project.source} target="_blank" rel="noreferrer">
-              <Github size={15} strokeWidth={1.75} aria-hidden="true" />
-              Source <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-            </a>
-          ) : (
-            <span className="source-private-label">
-              {project.privateRepoNote ? "Private team repo" : "No public repo"}
-            </span>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function Projects() {
   const dialogRef = useRef(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [dialogScreen, setDialogScreen] = useState(0);
 
-  const darkProjects = projects
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => item.theme === "dark");
-  const lightProjects = projects
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => item.theme === "light");
-
+  const [pangan, shield, health, geomorph, jejak] = projects;
   const activeProject = projects[selectedIndex];
   const activeMedia = activeProject.screens[dialogScreen] || activeProject.screens[0];
 
@@ -141,52 +21,454 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-heading">
-      <div className="band band-dark">
-        <div className="shell">
-          <div className="section-header" data-reveal="">
-            <div>
-              <p className="section-coord">01 / Selected Systems</p>
-              <h2 id="projects-heading" className="section-title">
+    <div id="projects" className="projects-reel">
+      {/* =========================================================
+          SCENE 01 — PANGANLINK: Pinned Horizontal Filmstrip Gallery
+          ========================================================= */}
+      <section
+        id={pangan.id}
+        className="scene scene-dark scene-pangan"
+        data-scene=""
+        data-chapter="01 / PanganLink"
+        aria-labelledby="pangan-heading"
+      >
+        <div className="pangan-viewport">
+          <div className="pangan-hud shell">
+            <span className="scene-coord">01 / Selected Systems — Horizontal Reel</span>
+            <div className="pangan-hud-right">
+              <span className="pangan-counter">
+                <span className="pangan-counter-live">01</span> / 0{pangan.screens.length}
+              </span>
+              <span className="pangan-progress-track" aria-hidden="true">
+                <span className="pangan-progress-fill" />
+              </span>
+            </div>
+          </div>
+
+          <div className="pangan-track">
+            <div className="pangan-intro-panel">
+              <p className="scene-meta-line">
+                <span>{pangan.index}</span>
+                <span>{pangan.date}</span>
+                <span>{pangan.role}</span>
+              </p>
+              <h2 id="pangan-heading" className="scene-mega-title">
                 <span className="title-mask">
-                  <span className="title-wipe">FEATURED WORK</span>
+                  <span data-wipe="">{pangan.title}</span>
+                </span>
+              </h2>
+              <p className="scene-subtitle">{pangan.subtitle}</p>
+              <p className="scene-body">{pangan.summary}</p>
+              <p className="scene-stack-mono">{pangan.coreStack.join(" / ")}</p>
+
+              <div className="scene-actions">
+                <button
+                  type="button"
+                  className="btn-inline btn-inline-primary"
+                  onClick={() => openCase(0, 0)}
+                  aria-haspopup="dialog"
+                >
+                  Case study <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+                <a className="btn-inline" href={pangan.source} target="_blank" rel="noreferrer">
+                  <Github size={15} strokeWidth={1.75} aria-hidden="true" />
+                  Source <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+              <p className="pangan-scroll-cue" aria-hidden="true">
+                Scroll horizontally through 3 live screens →
+              </p>
+            </div>
+
+            <div className="pangan-slides-group">
+              {pangan.screens.map((screen, idx) => (
+                <figure key={screen.src} className="pangan-slide">
+                  <button
+                    type="button"
+                    className="pangan-plate-btn"
+                    data-tone={screen.tone}
+                    data-cursor="Inspect"
+                    onClick={() => openCase(0, idx)}
+                    aria-label={`0${idx + 1} ${screen.label} — Inspect PanganLink`}
+                  >
+                    <img
+                      src={screen.src}
+                      width={screen.width}
+                      height={screen.height}
+                      alt={screen.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="pangan-plate-img"
+                    />
+                    <span className="plate-corner-tag" aria-hidden="true">
+                      <Expand size={13} strokeWidth={1.75} /> 0{idx + 1} {screen.label}
+                    </span>
+                  </button>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          SCENE 02 — SHIELD: Full-Bleed Cinema Reveal + Slicing Title
+          ========================================================= */}
+      <section
+        id={shield.id}
+        className="scene scene-obsidian scene-shield"
+        data-scene=""
+        data-chapter="02 / SHIELD"
+        aria-labelledby="shield-heading"
+      >
+        <div className="shield-title-bleed" aria-hidden="true">
+          <span className="shield-giant-title">SHIELD</span>
+        </div>
+
+        <div className="shell shield-body">
+          <div className="shield-stage-wrap">
+            <button
+              type="button"
+              className="shield-cinema-stage"
+              data-tone={shield.screens[0].tone}
+              data-cursor="Inspect"
+              onClick={() => openCase(1, 0)}
+              aria-label="Full architecture — Inspect SHIELD IoT Security Ecosystem"
+            >
+              <img
+                src={shield.screens[0].src}
+                width={shield.screens[0].width}
+                height={shield.screens[0].height}
+                alt={shield.screens[0].alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="plate-corner-tag" aria-hidden="true">
+                <Expand size={13} strokeWidth={1.75} /> Full architecture
+              </span>
+            </button>
+          </div>
+
+          <div className="shield-editorial-grid" data-fade="">
+            <div className="shield-meta-col">
+              <p className="scene-meta-line">
+                <span>{shield.index}</span>
+                <span>{shield.date}</span>
+              </p>
+              <h2 id="shield-heading" className="scene-section-name">
+                {shield.title}
+              </h2>
+              <p className="scene-subtitle">{shield.subtitle}</p>
+              <p className="scene-role">{shield.role}</p>
+            </div>
+
+            <div className="shield-spacer" aria-hidden="true" />
+
+            <div className="shield-copy-col">
+              <p className="scene-body">{shield.summary}</p>
+              <p className="scene-stack-mono">{shield.coreStack.join(" / ")}</p>
+              <div className="scene-actions">
+                <button
+                  type="button"
+                  className="btn-inline btn-inline-primary"
+                  onClick={() => openCase(1, 0)}
+                  aria-haspopup="dialog"
+                >
+                  Case study <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+                <a className="btn-inline" href={shield.source} target="_blank" rel="noreferrer">
+                  <Github size={15} strokeWidth={1.75} aria-hidden="true" />
+                  Source <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          SCENE 03 — HEALTH NAVIGATOR PRO: Sticky Monograph + Dual Plates
+          ========================================================= */}
+      <section
+        id={health.id}
+        className="scene scene-dark scene-health"
+        data-scene=""
+        data-chapter="03 / Health Navigator"
+        aria-labelledby="health-heading"
+      >
+        <div className="shell health-grid">
+          <div className="health-sticky-col" data-fade="">
+            <p className="scene-meta-line">
+              <span>{health.index}</span>
+              <span>{health.date}</span>
+            </p>
+            <h2 id="health-heading" className="scene-mega-title health-title">
+              <span className="title-mask">
+                <span data-wipe="">HEALTH</span>
+              </span>
+              <span className="title-mask">
+                <span data-wipe="">NAVIGATOR</span>
+              </span>
+              <span className="title-mask">
+                <span data-wipe="" className="title-ink-white">PRO</span>
+              </span>
+            </h2>
+            <p className="scene-subtitle">{health.subtitle}</p>
+            <p className="scene-role">{health.role}</p>
+            <p className="scene-body">{health.summary}</p>
+
+            <dl className="health-numerals" aria-label="Verified system coverage">
+              <div>
+                <dt>Symptoms</dt>
+                <dd>131</dd>
+              </div>
+              <div>
+                <dt>Diseases</dt>
+                <dd>41</dd>
+              </div>
+              <div>
+                <dt>Clinics</dt>
+                <dd>49</dd>
+              </div>
+            </dl>
+
+            <p className="scene-stack-mono">{health.coreStack.join(" / ")}</p>
+
+            <div className="scene-actions">
+              <button
+                type="button"
+                className="btn-inline btn-inline-primary"
+                onClick={() => openCase(2, 0)}
+                aria-haspopup="dialog"
+              >
+                Case study <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+              <span className="source-private-label">No public repository</span>
+            </div>
+          </div>
+
+          <div className="health-plates-col">
+            {health.screens.map((screen, idx) => (
+              <figure key={screen.src} className="health-plate-frame">
+                <button
+                  type="button"
+                  className="health-plate-btn"
+                  data-tone={screen.tone}
+                  data-cursor="Inspect"
+                  onClick={() => openCase(2, idx)}
+                  aria-label={`Inspect Health Navigator Pro — ${screen.label}`}
+                >
+                  <img
+                    src={screen.src}
+                    width={screen.width}
+                    height={screen.height}
+                    alt={screen.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption className="plate-caption">
+                  <span>Plate 0{idx + 1}</span>
+                  <span>{screen.label}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          SCENE 04 — GEOMORPH: Alabaster Polarity Shift & Floating Cutout
+          ========================================================= */}
+      <section
+        id={geomorph.id}
+        className="scene scene-paper scene-geomorph"
+        data-scene=""
+        data-chapter="04 / GEOMORPH"
+        aria-labelledby="geomorph-heading"
+      >
+        <div className="shell">
+          <div className="paper-act-rail">
+            <span>Act II — Adaptive AI &amp; Civic Health</span>
+            <span>Alabaster Wing</span>
+          </div>
+
+          <div className="geo-composition">
+            <div className="geo-float-title">
+              <p className="scene-meta-line">
+                <span>{geomorph.index}</span>
+                <span>{geomorph.date}</span>
+              </p>
+              <h2 id="geomorph-heading" className="geo-display-word">
+                <span className="title-mask">
+                  <span data-wipe="">{geomorph.title}</span>
                 </span>
               </h2>
             </div>
-            <div className="section-header-right">
-              <p className="section-lead">
-                Backend services, real-time IoT pipelines, AI integration workflows, and production frontend quality engineering.
+
+            <div className="geo-showcase-frame">
+              <button
+                type="button"
+                className="geo-plate-btn"
+                data-cursor="Inspect"
+                onClick={() => openCase(3, 0)}
+                aria-label="Adaptive workspace — Inspect GEOMORPH Adaptive AI Learning Platform"
+              >
+                <img
+                  src={geomorph.screens[0].src}
+                  width={geomorph.screens[0].width}
+                  height={geomorph.screens[0].height}
+                  alt={geomorph.screens[0].alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="plate-corner-tag" aria-hidden="true">
+                  <Expand size={13} strokeWidth={1.75} /> Adaptive workspace
+                </span>
+              </button>
+            </div>
+
+            <div className="geo-copy-block" data-fade="">
+              <p className="scene-subtitle">{geomorph.subtitle}</p>
+              <p className="scene-role">{geomorph.role}</p>
+              <p className="scene-body">{geomorph.summary}</p>
+              <p className="scene-stack-mono">{geomorph.coreStack.join(" / ")}</p>
+              <div className="scene-actions">
+                <button
+                  type="button"
+                  className="btn-inline btn-inline-primary"
+                  onClick={() => openCase(3, 0)}
+                  aria-haspopup="dialog"
+                >
+                  Case study <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+                <a className="btn-inline" href={geomorph.source} target="_blank" rel="noreferrer">
+                  <Github size={15} strokeWidth={1.75} aria-hidden="true" />
+                  Source <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          SCENE 05 — JEJAKBALITA: Staggered 4-Plate Exhibition Wall
+          ========================================================= */}
+      <section
+        id={jejak.id}
+        className="scene scene-paper scene-jejak"
+        data-scene=""
+        data-chapter="05 / JejakBalita"
+        aria-labelledby="jejak-heading"
+      >
+        <div className="shell">
+          <div className="jb-header" data-fade="">
+            <div>
+              <p className="scene-meta-line">
+                <span>{jejak.index}</span>
+                <span>{jejak.date}</span>
               </p>
-              <a className="text-action" href={github} target="_blank" rel="noreferrer">
-                <Github size={16} strokeWidth={1.75} aria-hidden="true" />
-                All repositories <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-              </a>
+              <h2 id="jejak-heading" className="scene-mega-title">
+                <span className="title-mask">
+                  <span data-wipe="">{jejak.title}</span>
+                </span>
+              </h2>
+              <p className="scene-subtitle">{jejak.subtitle}</p>
+              <p className="scene-role">{jejak.role}</p>
+            </div>
+
+            <div className="jb-header-copy">
+              <p className="jb-private-banner">
+                <Lock size={14} strokeWidth={1.75} aria-hidden="true" />
+                {jejak.privateRepoNote}
+              </p>
+              <p className="scene-body">{jejak.summary}</p>
+              <p className="jb-scope-stat">{jejak.keyFact}</p>
+              <div className="scene-actions">
+                <button
+                  type="button"
+                  className="btn-inline btn-inline-primary"
+                  onClick={() => openCase(4, 0)}
+                  aria-haspopup="dialog"
+                >
+                  Case study &amp; QA scope <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+                <a className="btn-inline" href={github} target="_blank" rel="noreferrer">
+                  <Github size={15} strokeWidth={1.75} aria-hidden="true" />
+                  All public repos <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="spreads-stack">
-            {darkProjects.map(({ item, idx }) => (
-              <ProjectSpread key={item.id} project={item} index={idx} onOpenCase={openCase} />
-            ))}
+          <div className="jb-exhibition-wall">
+            <div className="jb-col jb-col-left">
+              {[0, 2].map((screenIdx) => {
+                const screen = jejak.screens[screenIdx];
+                return (
+                  <figure key={screen.src} className="jb-plate">
+                    <button
+                      type="button"
+                      className="jb-plate-btn"
+                      data-cursor="Inspect"
+                      onClick={() => openCase(4, screenIdx)}
+                      aria-label={`Inspect JejakBalita — ${screen.label}`}
+                    >
+                      <img
+                        src={screen.src}
+                        width={screen.width}
+                        height={screen.height}
+                        alt={screen.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                    <figcaption className="plate-caption">
+                      <span>0{screenIdx + 1}</span>
+                      <span>{screen.label}</span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+
+            <div className="jb-col jb-col-right">
+              {[1, 3].map((screenIdx) => {
+                const screen = jejak.screens[screenIdx];
+                return (
+                  <figure key={screen.src} className="jb-plate">
+                    <button
+                      type="button"
+                      className="jb-plate-btn"
+                      data-cursor="Inspect"
+                      onClick={() => openCase(4, screenIdx)}
+                      aria-label={`Inspect JejakBalita — ${screen.label}`}
+                    >
+                      <img
+                        src={screen.src}
+                        width={screen.width}
+                        height={screen.height}
+                        alt={screen.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                    <figcaption className="plate-caption">
+                      <span>0{screenIdx + 1}</span>
+                      <span>{screen.label}</span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="band band-paper">
-        <div className="shell">
-          <div className="editorial-rail paper-chapter-rail" data-reveal="">
-            <span>Selected Systems — Continued</span>
-            <span>Adaptive AI &amp; Civic Health</span>
-          </div>
-
-          <div className="spreads-stack">
-            {lightProjects.map(({ item, idx }) => (
-              <ProjectSpread key={item.id} project={item} index={idx} onOpenCase={openCase} />
-            ))}
-          </div>
-        </div>
-      </div>
-
+      {/* =========================================================
+          SHARED CASE-STUDY DIALOG
+          ========================================================= */}
       <dialog
         ref={dialogRef}
         className="case-dialog"
@@ -243,7 +525,7 @@ export default function Projects() {
             </p>
 
             {activeProject.privateRepoNote && (
-              <p className="project-scope-note dialog-scope-note">
+              <p className="jb-private-banner dialog-scope-note">
                 <Lock size={14} strokeWidth={1.75} aria-hidden="true" />
                 {activeProject.privateRepoNote}
               </p>
@@ -294,6 +576,6 @@ export default function Projects() {
           </div>
         </div>
       </dialog>
-    </section>
+    </div>
   );
 }
